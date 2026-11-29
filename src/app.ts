@@ -1,6 +1,5 @@
 import "dotenv/config";
 import express from "express";
-import type { Request, Response, NextFunction } from "express";
 import globalErrorHandler from "./middleware/error.middleware";
 
 const app = express();

@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import type { Request, Response, NextFunction } from "express";
+import globalErrorHandler from "./middleware/error.middleware";
 
 const app = express();
 
@@ -18,12 +19,6 @@ app.get("/", (_req, res) => {
 app.get("/health", (_req, res) => {
   res.status(200).json({ success: true, status: "ok", uptime: process.uptime() });
 });
-
-app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
-  res.status(err.status ?? 500).json({
-    success: false,
-    message: err.message,
-  });
-});
+app.use(globalErrorHandler);
 
 export default app;

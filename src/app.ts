@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import globalErrorHandler from "./middleware/error.middleware";
+import { authRouter } from "./modules/auth/auth.route";
 
 const app = express();
 
@@ -18,6 +19,8 @@ app.get("/", (_req, res) => {
 app.get("/health", (_req, res) => {
   res.status(200).json({ success: true, status: "ok", uptime: process.uptime() });
 });
+
+app.use("/api/v1/auth", authRouter);
 app.use(globalErrorHandler);
 
 export default app;

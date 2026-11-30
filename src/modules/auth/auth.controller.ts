@@ -5,11 +5,19 @@ import { sendSuccess } from "../../utils/sendSuccess";
 const createUser = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const result = await authService.createUserIntoDB(req.body);
-    console.log(result);
-    sendSuccess(res, result.rows[0], "User created successfully!!", 200);
+    sendSuccess(res, result.rows[0], "User registered successfully!!", 200);
   } catch (error) {
     next(error);
   }
 };
 
-export const authController = { createUser };
+const loginUser = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const result = await authService.loginUserIntoDB(req.body);
+    sendSuccess(res, result, "User login successfully", 200);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const authController = { createUser, loginUser };

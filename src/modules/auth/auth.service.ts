@@ -21,6 +21,7 @@ const createUserIntoDB = async (payload: { name: string; email: string; password
   const values = role ? [name, email, hashPassword, role] : [name, email, hashPassword];
 
   const result = await pool.query(` INSERT INTO users(${columns}) VALUES(${placeholders}) RETURNING *; `, values);
+  console.log(result);
   delete result.rows[0].password;
   return result;
 };
@@ -43,9 +44,6 @@ const loginUserIntoDB = async (payload: { email: string; password: string }) => 
   if (!matchPassword) {
     throw new Error("Invalid credentials!!");
   }
-  if (!user.is_active) {
-    throw new Error("User is not active!!");
-  }
 
   const jwtPayload = {
     id: user.id,
@@ -56,8 +54,8 @@ const loginUserIntoDB = async (payload: { email: string; password: string }) => 
   const token = jwt.sign(jwtPayload, config.jwt_secret, { expiresIn: config.jwt_expires_in });
   delete user.password;
   return {
-    access_token: token,
-    user: user,
+    token,
+    user,
   };
 };
 export const authService = {

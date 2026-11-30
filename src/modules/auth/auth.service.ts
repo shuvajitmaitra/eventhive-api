@@ -28,21 +28,16 @@ const createUserIntoDB = async (payload: { name: string; email: string; password
 const loginUserIntoDB = async (payload: { email: string; password: string }) => {
   const { email, password } = payload;
 
-  const { rowCount, rows } = await pool.query(
+  const { rows } = await pool.query(
     `
-    SELECT * FROM users WHERE email=$1
+    SELECT id, name, email, role, password FROM users WHERE email=$1
     `,
     [email],
   );
 
   const user = rows[0];
-  if (rowCount === 0) {
-    throw new Error("Invalid credentials");
-  }
-
-  const matchPassword = await bcrypt.compare(password, user.password);
-  if (!matchPassword) {
-    throw new Error("Invalid credentials!!");
+  if (!user || !(await bcrypt.compare(password, user.password))) {
+    throw Object.assign(new Error("Invalid email or password"), { status: 401 });
   }
 
   const jwtPayload = {
@@ -52,10 +47,14 @@ const loginUserIntoDB = async (payload: { email: string; password: string }) => 
   };
 
   const token = jwt.sign(jwtPayload, config.jwt_secret, { expiresIn: config.jwt_expires_in });
-  delete user.password;
   return {
     token,
-    user,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
   };
 };
 export const authService = {

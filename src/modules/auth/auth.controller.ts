@@ -13,8 +13,14 @@ const createUser = async (req: Request, res: Response, next: NextFunction) => {
 
 const loginUser = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const result = await authService.loginUserIntoDB(req.body);
-    sendSuccess(res, result, "User login successfully", 200);
+    const { email, password } = req.body ?? {};
+
+    if (!email || !password) {
+      throw Object.assign(new Error("Validation failed"), { status: 400 });
+    }
+
+    const result = await authService.loginUserIntoDB({ email, password });
+    sendSuccess(res, result, "Login successful", 200);
   } catch (error) {
     next(error);
   }

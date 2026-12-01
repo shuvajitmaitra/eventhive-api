@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import globalErrorHandler from "./middleware/error.middleware";
 import { authRouter } from "./modules/auth/auth.route";
+import { eventRouter } from "./modules/events/event.route";
 
 const app = express();
 
@@ -21,6 +22,7 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/events", eventRouter);
 app.use(globalErrorHandler);
 
 export default app;

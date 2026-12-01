@@ -4,7 +4,7 @@ Simple event booking API made with Node.js, Express, TypeScript and PostgreSQL.
 
 ## Live Deployment URL
 
-`LIVE_DEPLOYMENT_URL`
+`https://event-hive-api-two.vercel.app/`
 
 ## Interview Video Link
 

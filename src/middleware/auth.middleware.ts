@@ -37,4 +37,26 @@ const requireOrganizer = (req: Request, _res: Response, next: NextFunction) => {
   }
 };
 
-export const authMiddleware = { verifyToken, requireOrganizer };
+const requireAttendee = (req: Request, _res: Response, next: NextFunction) => {
+  try {
+    if (req.user?.role !== "attendee") {
+      throw Object.assign(new Error("Forbidden"), { status: 403 });
+    }
+    next();
+  } catch (error) {
+    next(error);
+  }
+};
+
+const requireAttendeeOrOrganizer = (req: Request, _res: Response, next: NextFunction) => {
+  try {
+    if (req.user?.role !== "attendee" && req.user?.role !== "organizer") {
+      throw Object.assign(new Error("Forbidden"), { status: 403 });
+    }
+    next();
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const authMiddleware = { verifyToken, requireOrganizer, requireAttendee, requireAttendeeOrOrganizer };

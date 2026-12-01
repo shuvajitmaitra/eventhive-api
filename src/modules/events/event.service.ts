@@ -49,4 +49,30 @@ const getAllEventsFromDB = async (search?: string) => {
   return result.rows;
 };
 
-export const eventService = { createEventIntoDB, getAllEventsFromDB };
+const getEventByIdFromDB = async (id: number) => {
+  const eventResult = await pool.query(
+    `
+    SELECT * FROM events WHERE id = $1;
+    `,
+    [id],
+  );
+
+  const event = eventResult.rows[0];
+  if (!event) {
+    throw Object.assign(new Error("Event not found"), { status: 404 });
+  }
+
+  const organizerResult = await pool.query(
+    `
+    SELECT id, name, email FROM users WHERE id = $1;
+    `,
+    [event.organizer_id],
+  );
+
+  return {
+    ...event,
+    organizer: organizerResult.rows[0],
+  };
+};
+
+export const eventService = { createEventIntoDB, getAllEventsFromDB, getEventByIdFromDB };

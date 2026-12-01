@@ -4,8 +4,18 @@ import { sendSuccess } from "../../utils/sendSuccess";
 
 const createUser = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const result = await authService.createUserIntoDB(req.body);
-    sendSuccess(res, result.rows[0], "User registered successfully!!", 200);
+    const { name, email, password, role } = req.body ?? {};
+
+    if (!name || !email || !password) {
+      throw Object.assign(new Error("Validation failed"), { status: 400 });
+    }
+
+    if (role !== undefined && role !== "organizer" && role !== "attendee") {
+      throw Object.assign(new Error("Validation failed"), { status: 400 });
+    }
+
+    const result = await authService.createUserIntoDB({ name, email, password, role });
+    sendSuccess(res, result.rows[0], "User registered successfully", 201);
   } catch (error) {
     next(error);
   }

@@ -13,7 +13,7 @@ const createUserIntoDB = async (payload: { name: string; email: string; password
   );
 
   if (user.rowCount !== 0) {
-    throw new Error("User already exist!!");
+    throw Object.assign(new Error("Email already registered"), { status: 409 });
   }
   const hashPassword = await bcrypt.hash(password, 10);
   const columns = role ? "name, email, password, role" : "name, email, password";
@@ -21,7 +21,6 @@ const createUserIntoDB = async (payload: { name: string; email: string; password
   const values = role ? [name, email, hashPassword, role] : [name, email, hashPassword];
 
   const result = await pool.query(` INSERT INTO users(${columns}) VALUES(${placeholders}) RETURNING *; `, values);
-  console.log(result);
   delete result.rows[0].password;
   return result;
 };

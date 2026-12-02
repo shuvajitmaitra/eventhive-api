@@ -8,7 +8,7 @@ Simple event booking API made with Node.js, Express, TypeScript and PostgreSQL.
 
 ## Interview Video Link
 
-`INTERVIEW_VIDEO_LINK`
+`https://drive.google.com/drive/folders/1jYWeNlaVoE8ExRizviQlSU7lPqDuzZ7_?usp=sharing`
 
 ## Setup
 
